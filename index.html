@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f6f5c" />
+  <title>超慢跑 × 內臟脂肪操</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button class="link-btn" id="backBtn" hidden aria-label="返回首頁">‹ 首頁</button>
+    <h1 id="pageTitle">今天想做什麼運動？</h1>
+  </header>
+
+  <main>
+    <!-- 首頁：選擇運動項目 -->
+    <section id="view-home" class="view">
+      <button class="mode-card jog" data-go="jog">
+        <span class="mode-emoji" aria-hidden="true">🏃</span>
+        <span class="mode-name">超慢跑</span>
+        <span class="mode-desc">節拍器帶步頻＋計時</span>
+      </button>
+      <button class="mode-card viscera" data-go="viscera">
+        <span class="mode-emoji" aria-hidden="true">🔥</span>
+        <span class="mode-name">內臟脂肪操</span>
+        <span class="mode-desc">跟著倒數，一個動作接一個做</span>
+      </button>
+      <button class="secondary wide" data-go="history">📒 運動紀錄</button>
+    </section>
+
+    <!-- 超慢跑 -->
+    <section id="view-jog" class="view" hidden>
+      <div class="big-clock" id="jogClock">00:00</div>
+      <div class="sub-clock" id="jogRemain">目標 30 分鐘</div>
+      <div class="beat-dot" id="beatDot" aria-hidden="true"></div>
+
+      <div class="card">
+        <label class="row" for="bpmRange">
+          <span>步頻（每分鐘步數）</span>
+          <strong id="bpmValue">180</strong>
+        </label>
+        <div class="row">
+          <button class="round" id="bpmMinus" aria-label="步頻減 5">−</button>
+          <input type="range" id="bpmRange" min="120" max="220" step="1" value="180" />
+          <button class="round" id="bpmPlus" aria-label="步頻加 5">＋</button>
+        </div>
+        <label class="row" for="jogTarget">
+          <span>目標時間</span>
+          <select id="jogTarget">
+            <option value="10">10 分鐘</option>
+            <option value="15">15 分鐘</option>
+            <option value="20">20 分鐘</option>
+            <option value="30" selected>30 分鐘</option>
+            <option value="45">45 分鐘</option>
+            <option value="60">60 分鐘</option>
+          </select>
+        </label>
+        <label class="row" for="jogAccent">
+          <span>每 2 拍加重音（方便分左右腳）</span>
+          <input type="checkbox" id="jogAccent" />
+        </label>
+      </div>
+
+      <div class="controls">
+        <button class="primary" id="jogStart">開始</button>
+        <button class="secondary" id="jogFinish" disabled>結束並記錄</button>
+      </div>
+    </section>
+
+    <!-- 內臟脂肪操：說明 -->
+    <section id="view-viscera" class="view" hidden>
+      <div class="card">
+        <h2>動作清單（共 <span id="vxCount">10</span> 個，<span id="vxTotal">10:00</span>）</h2>
+        <ol id="vxList" class="move-list"></ol>
+        <button class="link-btn" data-go="edit">✏️ 依影片修改動作與秒數</button>
+      </div>
+
+      <div class="card note">
+        <h3>動作做法請看影片</h3>
+        <p>這裡只有動作名稱和計時，不寫做法。請對照影片示範來做：
+          <a href="https://www.facebook.com/share/v/1DgSFVY75N/" target="_blank" rel="noopener">萍姐健身日记〈10min內臟脂肪操〉</a>
+        </p>
+        <h3>注意事項</h3>
+        <ul>
+          <li>初學先求動作平穩，再慢慢加大幅度。</li>
+          <li>自然呼吸，不要刻意憋氣。</li>
+          <li>膝蓋、腰部不舒服就縮小幅度；某一節不舒服可以做半幅或直接跳過。</li>
+        </ul>
+        <p class="source">動作名稱與注意事項整理自
+          <a href="https://post.smzdm.com/p/aom9oder/" target="_blank" rel="noopener">什麼值得買這篇文章</a>，是同類「10 分鐘內臟脂肪操」影片的共通版本，還沒跟萍姐原片逐一對照。如果跟影片不同，請按上方「修改」調整。
+        </p>
+      </div>
+
+      <label class="row card" for="vxVoice">
+        <span>語音唸出動作名稱</span>
+        <input type="checkbox" id="vxVoice" checked />
+      </label>
+
+      <div class="controls">
+        <button class="primary" data-go="vxRun">開始跟練</button>
+      </div>
+    </section>
+
+    <!-- 內臟脂肪操：跟練中 -->
+    <section id="view-vxRun" class="view" hidden>
+      <div class="step-label" id="vxStep">準備</div>
+      <div class="move-name" id="vxMove">—</div>
+      <div class="big-clock" id="vxClock">00:03</div>
+      <div class="progress"><div class="progress-bar" id="vxBar"></div></div>
+      <div class="sub-clock" id="vxRemain">全部剩餘 10:00</div>
+      <div class="next-move" id="vxNext">下一個：—</div>
+
+      <div class="controls three">
+        <button class="secondary" id="vxPrev">⏮ 上一個</button>
+        <button class="primary" id="vxPause">暫停</button>
+        <button class="secondary" id="vxSkip">跳過 ⏭</button>
+      </div>
+      <div class="controls">
+        <button class="secondary" id="vxFinish">結束並記錄</button>
+      </div>
+    </section>
+
+    <!-- 內臟脂肪操：編輯動作 -->
+    <section id="view-edit" class="view" hidden>
+      <div class="card">
+        <p>一行一個動作，格式：<code>動作名稱,秒數</code>。秒數不填就是 60 秒。</p>
+        <textarea id="editText" rows="12" spellcheck="false"></textarea>
+        <p class="error" id="editError" hidden></p>
+      </div>
+      <div class="controls">
+        <button class="primary" id="editSave">儲存</button>
+        <button class="secondary" id="editReset">還原預設</button>
+      </div>
+    </section>
+
+    <!-- 紀錄 -->
+    <section id="view-history" class="view" hidden>
+      <div class="card stats" id="histStats"></div>
+      <ul class="history" id="histList"></ul>
+      <p class="empty" id="histEmpty">還沒有紀錄，去運動吧！</p>
+      <div class="controls">
+        <button class="secondary" id="histClear">清除所有紀錄</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
